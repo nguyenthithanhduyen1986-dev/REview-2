@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap A2 Units 6–10 Vocabulary Lab</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#243047}
+.wrap{max-width:1050px;margin:auto;padding:22px}
+header{background:linear-gradient(135deg,#4338ca,#7c3aed);color:#fff;padding:26px;border-radius:22px}
+h1{margin:0 0 8px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button,.btn{border:0;border-radius:12px;padding:10px 15px;font-weight:700;cursor:pointer;background:#4f46e5;color:white}.tabs button{background:#e0e7ff;color:#3730a3}.tabs button.active{background:#4f46e5;color:#fff}
+.card{background:#fff;border-radius:20px;padding:24px;margin:18px 0;box-shadow:0 6px 20px #0001}
+.option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border:0;border-radius:12px;background:#eef2ff;cursor:pointer;font-size:16px}
+.correct{background:#dcfce7!important;border:2px solid #22c55e!important}.wrong{background:#fee2e2!important;border:2px solid #ef4444!important}
+.feedback{font-weight:bold;min-height:24px;margin:12px 0}.score{font-weight:bold;font-size:19px}
+.wordbank{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.word{padding:10px 14px;background:#ede9fe;border-radius:10px;font-weight:bold;cursor:grab}
+.drop{display:inline-block;min-width:125px;padding:8px 12px;border:2px dashed #818cf8;border-radius:10px;background:#fafafa}
+.sentence{font-size:18px;line-height:2;margin:14px 0}input{padding:10px;border:2px solid #cbd5e1;border-radius:9px;font-size:16px}
+.hidden{display:none}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e0f2fe;margin:3px;font-size:13px}
+.progress{height:9px;background:#ddd;border-radius:20px;margin-top:16px}.bar{height:100%;width:0;background:#22c55e;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📚 Roadmap A2 • Units 6–10</h1>
+<div>Vocabulary Lab: Great Time • Food & Places • Travel • Health • Living Together</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="total">Score: 0 / 25</p>
+</header>
+
+<div class="tabs">
+<button class="active" onclick="show(1,this)">1. Quick Quiz</button>
+<button onclick="show(2,this)">2. Drag & Drop</button>
+<button onclick="show(3,this)">3. Gap Fill</button>
+<button onclick="show(4,this)">4. Spelling</button>
+<button onclick="show(5,this)">5. Sentence Challenge</button>
+</div>
+
+<section id="a1" class="card">
+<h2>🎯 Activity 1 — Multiple Choice</h2><p>Choose the word that best completes each sentence.</p><div id="mcq"></div><div id="mScore" class="score"></div>
+</section>
+
+<section id="a2" class="card hidden">
+<h2>🖱️ Activity 2 — Drag & Drop</h2><p>Drag the correct word to each definition.</p><div id="bank" class="wordbank"></div><div id="drops"></div><div id="dScore" class="score"></div>
+</section>
+
+<section id="a3" class="card hidden">
+<h2>✍️ Activity 3 — Gap Fill</h2><p>Type the missing vocabulary item.</p><div id="gaps"></div><button class="btn" onclick="checkGaps()">Check answers</button><div id="gFeedback" class="feedback"></div>
+</section>
+
+<section id="a4" class="card hidden">
+<h2>🔤 Activity 4 — Spelling Challenge</h2><p>Read the clue and type the word.</p><div id="clue" style="font-size:20px;margin:18px 0"></div><input id="spell" placeholder="Type the word"><button class="btn" onclick="checkSpell()">Check</button><button class="btn" onclick="nextSpell()">Next</button><div id="sFeedback" class="feedback"></div>
+</section>
+
+<section id="a5" class="card hidden">
+<h2>💬 Activity 5 — Sentence Challenge</h2><p>Choose the best vocabulary item.</p><div id="sentences"></div><div id="cScore" class="score"></div>
+</section>
+
+<section class="card">
+<h2>🏆 Teacher Scoreboard</h2><div id="final">Complete the activities. Your score will appear here.</div>
+<button class="btn" onclick="location.reload()">Restart</button></section>
+</div>
+
+<script>
+const quiz=[
+["We put up a ___ at the campsite.","tent",["tent","menu","bottle","stage"]],
+["The town is very ___ at night. There are many cars and people.","noisy",["quiet","noisy","dry","traditional"]],
+["Please buy a ___ of milk.","carton",["carton","packet","bottle","menu"]],
+["The weather is ___ today. Take an umbrella.","rainy",["sunny","rainy","dry","snowy"]],
+["I have a ___, so I can't eat comfortably.","toothache",["cough","flu","toothache","headache"]],
+["We need to ___ the room before our guests arrive.","tidy",["fix","tidy","book","order"]],
+["This restaurant is very ___. A meal costs a lot.","expensive",["cheap","expensive","quiet","wet"]],
+["You should ___ your suitcase before the trip.","pack",["pack","share","fix","clean"]]
+];
+const drag=[
+["mountain","A very high area of land."],["forest","A large area with many trees."],["bottle","A container for drinks."],["foggy","Weather with a lot of fog."],["headache","Pain in your head."],["technology","Machines and systems using modern science."]
+];
+const gaps=[
+["We are going to the ______ to sleep in a tent.","campsite"],
+["Can I see the ______, please? I want to choose my food.","menu"],
+["I am ______. I need some rest.","tired"],
+["We decided to ______ a flight to London.","book"],
+["Please ______ the dishes after dinner.","wash"],
+["We can ______ the bills at the end of the month.","share"]
+];
+const sent=[
+["The lake is very ______. You can hear the birds.","quiet",["quiet","noisy","crowded","expensive"]],
+["It is ______ today, so wear warm clothes.","snowy",["snowy","sunny","dry","cheap"]],
+["I have a ______. I need to see a dentist.","toothache",["flu","toothache","cough","cold"]],
+["We should ______ the windows. They are dirty.","clean",["clean","order","book","share"]],
+["I usually travel ______ when I visit another city.","by train",["by train","the bills","the room","a menu"]]
+];
+let sc={q:0,d:0,g:0,s:0,c:0};let spellData=[
+["You use this to travel by air: ______ a flight.","book"],
+["You put clothes in this before a trip.","suitcase"],
+["You feel this when you need to sleep or rest.","tired"],
+["You do this when you repair something broken.","fix"],
+["You do this with other people when you divide the cost.","share"]
+],si=0;
+
+function total(){let n=Object.values(sc).reduce((a,b)=>a+b,0);document.getElementById("total").textContent=`Score: ${n} / 25`;document.getElementById("bar").style.width=(n/25*100)+"%";document.getElementById("final").textContent=n===25?"🏆 Excellent! 25 / 25":`Current score: ${n} / 25`;}
+function show(n,b){for(let i=1;i<=5;i++)document.getElementById("a"+i).classList.toggle("hidden",i!==n);document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
+quiz.forEach((q,i)=>{let d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p>`;q[2].forEach(o=>{let b=document.createElement("button");b.className="option";b.textContent=o;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;if(o===q[1]){b.classList.add("correct");sc.q++}else b.classList.add("wrong");document.getElementById("mScore").textContent=`${sc.q} / ${quiz.length}`;total()};d.appendChild(b)});document.getElementById("mcq").appendChild(d)});
+drag.forEach((x,i)=>{let w=document.createElement("div");w.className="word";w.textContent=x[0];w.draggable=true;w.id="w"+i;w.ondragstart=e=>e.dataTransfer.setData("id",w.id);document.getElementById("bank").appendChild(w);let p=document.createElement("div");p.className="sentence";p.innerHTML=`${i+1}. ${x[1]} <span class="drop">Drop here</span>`;let z=p.querySelector(".drop");z.dataset.a=x[0];z.ondragover=e=>e.preventDefault();z.ondrop=e=>{let w2=document.getElementById(e.dataTransfer.getData("id"));if(!z.dataset.done&&w2.textContent===z.dataset.a){z.textContent=z.dataset.a;z.classList.add("correct");z.dataset.done=1;sc.d++;document.getElementById("dScore").textContent=`${sc.d} / ${drag.length}`;total()}};document.getElementById("drops").appendChild(p)});
+gaps.forEach((x,i)=>document.getElementById("gaps").innerHTML+=`<div class="sentence">${i+1}. ${x[0].replace("______",`<input id="g${i}">`)}</div>`);
+function checkGaps(){sc.g=0;gaps.forEach((x,i)=>{let e=document.getElementById("g"+i);if(e.value.trim().toLowerCase()===x[1]){sc.g++;e.style.borderColor="#22c55e"}else e.style.borderColor="#ef4444"});document.getElementById("gFeedback").textContent=`You got ${sc.g} / ${gaps.length}.`;total()}
+function spellShow(){document.getElementById("clue").textContent=spellData[si][0];document.getElementById("spell").value="";document.getElementById("sFeedback").textContent=""}spellShow();
+function checkSpell(){if(document.getElementById("spell").value.trim().toLowerCase()===spellData[si][1]){document.getElementById("sFeedback").textContent="✅ Correct!";sc.s=Math.max(sc.s,si+1)}else document.getElementById("sFeedback").textContent="❌ Try again.";total()}
+function nextSpell(){si=(si+1)%spellData.length;spellShow()}
+sent.forEach((q,i)=>{let d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p>`;q[2].forEach(o=>{let b=document.createElement("button");b.className="option";b.textContent=o;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;if(o===q[1]){b.classList.add("correct");sc.c++}else b.classList.add("wrong");document.getElementById("cScore").textContent=`${sc.c} / ${sent.length}`;total()};d.appendChild(b)});document.getElementById("sentences").appendChild(d)});
+</script>
+</body>
+</html>
